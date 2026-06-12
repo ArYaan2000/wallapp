@@ -1,0 +1,42 @@
+<PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <ListPreference
+        android:key="theme_preference"
+        android:title="App Theme"
+        android:summary="Select Light, Dark or AMOLED theme"
+        android:entries="@array/theme_entries_latest"
+        android:entryValues="@array/theme_values_latest"
+        android:defaultValue="sys_default" />
+
+    <ListPreference
+        android:key="image_quality"
+        android:title="Image Quality"
+        android:summary="Choose thumbnail quality"
+        android:entries="@array/quality_entries"
+        android:entryValues="@array/quality_values"
+        android:defaultValue="medium" />
+
+    <Preference
+        android:key="download_location"
+        android:title="Download Location"
+        android:summary="Choose where wallpapers are saved" />
+
+    <ListPreference
+        android:key="auto_change_interval"
+        android:title="Auto Change Wallpaper"
+        android:summary="Set automatic wallpaper change"
+        android:entries="@array/interval_entries"
+        android:entryValues="@array/interval_values"
+        android:defaultValue="0" />
+
+    <Preference
+        android:key="ai_categorization"
+        android:title="Run AI Categorization"
+        android:summary="Automatically assign categories using machine learning" />
+
+    <Preference
+        android:key="about_app"
+        android:title="About App"
+        android:summary="Developer information and app details" />
+
+</PreferenceScreen>

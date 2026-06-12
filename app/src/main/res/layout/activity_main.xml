@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/glass_background"
+    tools:context=".activities.MainActivity">
+
+    <!-- Glassy Toolbar -->
+    <androidx.appcompat.widget.Toolbar
+        android:id="@+id/toolbar"
+        android:layout_width="match_parent"
+        android:layout_height="?android:attr/actionBarSize"
+        android:background="@color/glass_toolbar_bg"
+        android:elevation="0dp"
+        app:title="@string/app_name"
+        app:titleTextColor="@color/glass_text" />
+
+    <!-- Walls Fragment Container -->
+    <androidx.fragment.app.FragmentContainerView
+        android:id="@+id/wallsFragment"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_above="@id/adView"
+        android:layout_below="@id/toolbar" />
+
+    <!-- Category Fragment Container -->
+    <androidx.fragment.app.FragmentContainerView
+        android:id="@+id/categoryFragment"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_above="@id/adView"
+        android:layout_below="@id/toolbar" />
+
+    <!-- Favorites Fragment Container -->
+    <androidx.fragment.app.FragmentContainerView
+        android:id="@+id/favoriteFragment"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_above="@id/adView"
+        android:layout_below="@id/toolbar" />
+
+    <!-- Live Fragment Container -->
+    <androidx.fragment.app.FragmentContainerView
+        android:id="@+id/liveFragment"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_above="@id/adView"
+        android:layout_below="@id/toolbar" />
+
+    <!-- Banner Ad -->
+    <com.google.android.gms.ads.AdView
+        android:id="@+id/adView"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_above="@id/bottomNav"
+        app:adSize="BANNER"
+        app:adUnitId="@string/main_banner_id" />
+
+    <!-- Glassy Bottom Navigation -->
+    <com.google.android.material.bottomnavigation.BottomNavigationView
+        android:id="@+id/bottomNav"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_alignParentBottom="true"
+        android:background="@color/glass_bottom_bg"
+        app:itemIconTint="@color/glass_text"
+        app:itemTextColor="@color/glass_text"
+        app:menu="@menu/bottom_menu" />
+
+    <!-- AI FAB -->
+    <com.google.android.material.floatingactionbutton.ExtendedFloatingActionButton
+        android:id="@+id/fabAI"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_above="@id/bottomNav"
+        android:layout_alignParentEnd="true"
+        android:layout_margin="16dp"
+        android:text="AI Gen"
+        android:textColor="@color/colorWhite"
+        app:backgroundTint="@color/colorAccent"
+        app:icon="@drawable/ic_crown_24"
+        app:iconTint="@color/colorWhite" />
+
+</RelativeLayout>

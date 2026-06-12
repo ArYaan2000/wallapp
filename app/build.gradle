@@ -1,0 +1,86 @@
+plugins {
+    id 'com.android.application'
+}
+
+def secretProperties = new Properties()
+try {
+    secretProperties.load(new FileInputStream(rootProject.file("secret.properties")))
+} catch (FileNotFoundException ignored) {
+    secretProperties.load(new FileInputStream(rootProject.file("secret.example.properties")))
+}
+
+android {
+    compileSdk 35
+
+    defaultConfig {
+        applicationId "com.drag.wallpaper"
+        targetSdk 35
+        minSdk 21
+        versionCode 12
+        versionName "3.7"
+
+        resValue("string", "app_name", secretProperties['APP_NAME'])
+        resValue("string", "privicy_policy", secretProperties['PRIVACY_POLICY_URL'])
+
+        resValue("string", "main_banner_id", secretProperties['MAIN_BANNER_ID'])
+        resValue("string", "more_banner_id", secretProperties['MORE_BANNER_ID'])
+        resValue("string", "set_wallpaper_banner_id", secretProperties['SET_WALLPAPER_BANNER_ID'])
+        resValue("string", "open_app_ad_id", secretProperties['OPEN_APP_AD_ID'])
+        resValue("string", "set_wallpaper_interstitial_id", secretProperties['SET_WALLPAPER_INTERSTITIAL_ID'])
+        resValue("string", "native_ad_id", secretProperties['NATIVE_AD_ID'])
+        resValue("string", "rewarded_ad_id", secretProperties['REWARDED_AD_ID'])
+        resValue("integer", "splash_screen_timeout", secretProperties['SPLASH_SCREEN_TIMEOUT'])
+        resValue("integer", "interstitial_after_clicks", secretProperties['INTERSTITIAL_AFTER_CLICKS'])
+
+        testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled true
+            shrinkResources true
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+            ndk {
+                debugSymbolLevel 'FULL'
+            }
+        }
+    }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_1_8
+        targetCompatibility JavaVersion.VERSION_1_8
+    }
+    namespace 'com.drag.wallpaper'
+}
+
+dependencies {
+    implementation 'androidx.appcompat:appcompat:1.7.1'
+    implementation 'androidx.constraintlayout:constraintlayout:2.2.0'
+    implementation 'com.google.android.gms:play-services-ads:23.6.0'
+    implementation 'com.google.android.material:material:1.12.0'
+    implementation 'androidx.preference:preference:1.2.1'
+
+    implementation 'androidx.cardview:cardview:1.0.0'
+    implementation 'de.hdodenhof:circleimageview:3.1.0'
+
+    implementation 'androidx.lifecycle:lifecycle-viewmodel-ktx:2.8.7'
+    implementation "androidx.lifecycle:lifecycle-process:2.8.7"
+    implementation "androidx.lifecycle:lifecycle-runtime:2.8.7"
+
+    implementation 'com.github.chrisbanes:PhotoView:2.3.0'
+    implementation 'com.github.bumptech.glide:glide:4.15.1'
+    annotationProcessor 'com.github.bumptech.glide:compiler:4.15.1'
+
+    implementation 'com.squareup.retrofit2:retrofit:2.9.0'
+    implementation 'com.squareup.retrofit2:converter-gson:2.9.0'
+    implementation 'com.squareup.okhttp3:okhttp:4.9.3'
+
+    implementation "androidx.work:work-runtime:2.10.0"
+    implementation "com.google.guava:guava:33.3.1-android"
+    implementation 'com.google.mlkit:image-labeling:17.0.7'
+    implementation 'com.google.mlkit:segmentation-selfie:16.0.0-beta4'
+    implementation 'androidx.palette:palette:1.0.0'
+
+    testImplementation 'junit:junit:4.13.2'
+    androidTestImplementation 'androidx.test.ext:junit:1.1.4'
+    androidTestImplementation 'androidx.test.espresso:espresso-core:3.5.0'
+}

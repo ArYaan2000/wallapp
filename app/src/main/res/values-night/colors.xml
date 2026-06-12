@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="glass_background">#CC121212</color>
+    <color name="glass_card_bg">#AA2C2C2C</color>
+    <color name="glass_border">#33FFFFFF</color>
+    <color name="glass_toolbar_bg">#AA1E1E1E</color>
+    <color name="glass_bottom_bg">#AA1E1E1E</color>
+    <color name="glass_text">#FFFFFFFF</color>
+</resources>

@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:gravity="center_horizontal"
+    android:padding="20dp"
+    android:background="@color/glass_background">
+
+
+
+    <TextView
+        android:id="@+id/set_wallpaper_as"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="10dp"
+        android:text="@string/set_wallpaper_on"
+        android:fontFamily="@font/ps_semi_bold"
+        android:textColor="@color/glass_text"
+        android:textSize="18sp" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="20dp"
+        android:orientation="vertical">
+
+        <!-- Home Screen Button -->
+        <Button
+            android:id="@+id/on_home_screen_btn"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@drawable/btn_primary"
+            android:text="@string/home_screen"
+            android:textColor="@color/glass_text" />
+
+        <!-- Lock Screen Button -->
+        <Button
+            android:id="@+id/on_lock_screen_btn"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:background="@drawable/btn_primary"
+            android:text="@string/lock_screen"
+            android:textColor="@color/glass_text" />
+
+        <!-- Both Screens Button -->
+        <Button
+            android:id="@+id/on_both_screen_btn"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:background="@drawable/btn_primary"
+            android:text="@string/both"
+            android:textColor="@color/glass_text" />
+    </LinearLayout>
+</LinearLayout>
